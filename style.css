@@ -58,11 +58,14 @@ h2{font-size:clamp(46px,6.2vw,96px);line-height:.94;font-weight:850;letter-spaci
 .menu-heading>p{max-width:270px;line-height:1.55;color:#5a4538}
 .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .products-more{grid-template-columns:repeat(2,minmax(0,1fr));width:calc(200% / 3 - 6px);margin:18px auto 0}
-.product{overflow:hidden;border:1px solid #bba899;border-radius:12px;background:#f8eddf;display:flex;flex-direction:column;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
-.product>img{aspect-ratio:1.36;object-fit:cover;background:#211711;transition:transform .36s ease}
+.product{overflow:hidden;border:1px solid #bba899;border-radius:12px;background:#f8eddf;display:flex;flex-direction:column;transition:box-shadow .3s ease,border-color .3s ease}
+.product-photo{aspect-ratio:1.36;overflow:hidden;background:#211711;flex:none}
+.product-photo>img{height:100%;object-fit:cover;transition:transform .38s cubic-bezier(.22,.61,.36,1)}
+.products:not(.products-more) .product-photo{background:#24150f}
+.products:not(.products-more) .product-photo>img{object-fit:contain;padding-block:2.5%}
 @media(hover:hover) and (pointer:fine){
-  .product:hover{transform:translateY(-4px) scale(1.015);border-color:#b96547;box-shadow:0 12px 25px #42210c24}
-  .product:hover>img{transform:scale(1.04)}
+  .product:hover{border-color:#b96547;box-shadow:0 9px 22px #42210c20}
+  .product:hover .product-photo>img{transform:scale(1.025)}
 }
 .product:focus-within{border-color:#a5361b}
 .product-body{padding:21px;display:flex;flex-direction:column;flex:1}
@@ -131,14 +134,14 @@ textarea{margin-top:5px;width:100%;padding:8px}
   .steps{font-size:9px;letter-spacing:0}
   .menu-heading{display:block}.menu-heading>p{margin-top:16px}
   .products{grid-template-columns:1fr}.products-more{width:100%}.product-body{padding:19px}
-  .product h3{font-size:36px}.product>img{aspect-ratio:1.6}.footer p{display:none}
+  .product h3{font-size:36px}.product-photo{aspect-ratio:1.6}.footer p{display:none}
   .drawer{width:100%;border:0}.drawer .panel{padding:22px 18px max(24px,env(safe-area-inset-bottom))}
 }
 @media(max-height:520px) and (min-width:701px){.hero-content{padding-block:10px 60px}.hero-copy{min-height:0;padding-bottom:12px}.hero h1{font-size:clamp(35px,8vh,64px)}.hero-description{margin-top:10px}.hero-bottom{min-height:45px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .product:hover,.product:hover>img{transform:none}
+  .product:hover .product-photo>img{transform:none}
   .process{height:auto}.hero{position:relative;top:0}
   .hero-bottom{display:none}
 }
