@@ -7,8 +7,10 @@ const products = {
   mushroom: {category: 'shawarma', name: 'С грибами', composition: 'Курица с гриля, обжаренные шампиньоны, свежая капуста и сливочно-чесночный соус.', regular: 399, large: 509, image: 'assets/mushroom.jpg'},
   fries: {category: 'snacks', name: 'Картофель фри', composition: 'Картофель, растительное масло, соль. Порция 150 г.', regular: 149, image: 'assets/fries.jpg'},
   cheeseBalls: {category: 'snacks', name: 'Сырные шарики', composition: 'Сыр, пшеничная панировка, яйцо. Порция 6 штук.', regular: 219, image: 'assets/cheese-balls.jpg'},
+  onionRings: {category: 'snacks', name: 'Луковые кольца', composition: 'Лук, хрустящий кляр, пшеничная панировка и специи. Порция 150 г.', regular: 179, image: 'assets/onion-rings.jpg'},
   lemonade: {category: 'drinks', name: 'Лимонад', composition: 'Газированная вода, лимонный сок, сахар. Стакан 400 мл.', regular: 129, image: 'assets/lemonade.jpg'},
-  berry: {category: 'drinks', name: 'Ягодный морс', composition: 'Клюква, брусника, вода, сахар. Стакан 400 мл.', regular: 119, image: 'assets/berry-drink.jpg'}
+  berry: {category: 'drinks', name: 'Ягодный морс', composition: 'Клюква, брусника, вода, сахар. Стакан 400 мл.', regular: 119, image: 'assets/berry-drink.jpg'},
+  orangeJuice: {category: 'drinks', name: 'Апельсиновый сок', composition: 'Сок спелых апельсинов с мякотью. Стакан 300 мл.', regular: 149, image: 'assets/orange-juice.jpg'}
 };
 
 const categories = [
