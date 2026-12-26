@@ -8,7 +8,7 @@
 <title>ЖАР — шаурма с гриля</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=smooth-hover">
+<link rel="stylesheet" href="style.css?v=footer-menu">
 <script src="app.js?v=checkout" defer></script>
 </head>
 <body>
@@ -47,9 +47,9 @@
   <div class="shell">
     <div class="menu-heading"><div><p class="eyebrow"><span class="dot"></span> МЕНЮ</p><h2 id="menu-title">Выберите свою.</h2></div><p>Любую шаурму можно взять побольше и дополнить любимой начинкой.</p></div>
     <div class="products">
-      <article class="product"><div class="product-photo"><img src="assets/classic.webp" alt="Классическая шаурма" loading="lazy"></div><div class="product-body"><h3>Классика</h3><p>Курица с гриля, томаты, огурец, капуста и чесночный соус.</p><div class="product-actions"><strong>от 329 ₽</strong><button class="button primary" type="button" data-product="classic">Выбрать</button></div></div></article>
-      <article class="product"><div class="product-photo"><img src="assets/hot.webp" alt="Острая шаурма с перцем" loading="lazy"></div><div class="product-body"><h3>Острая</h3><p>Курица с гриля, халапеньо, томаты, капуста и острый соус.</p><div class="product-actions"><strong>от 369 ₽</strong><button class="button primary" type="button" data-product="hot">Выбрать</button></div></div></article>
-      <article class="product"><div class="product-photo"><img src="assets/green.webp" alt="Шаурма с халуми и зеленью" loading="lazy"></div><div class="product-body"><h3>С халуми</h3><p>Халуми на гриле, печёный перец, огурец, зелень и йогуртовый соус.</p><div class="product-actions"><strong>от 389 ₽</strong><button class="button primary" type="button" data-product="green">Выбрать</button></div></div></article>
+      <article class="product"><div class="product-photo"><img src="assets/classic-wide.jpg" alt="Классическая шаурма" loading="lazy"></div><div class="product-body"><h3>Классика</h3><p>Курица с гриля, томаты, огурец, капуста и чесночный соус.</p><div class="product-actions"><strong>от 329 ₽</strong><button class="button primary" type="button" data-product="classic">Выбрать</button></div></div></article>
+      <article class="product"><div class="product-photo"><img src="assets/hot-wide.jpg" alt="Острая шаурма с перцем" loading="lazy"></div><div class="product-body"><h3>Острая</h3><p>Курица с гриля, халапеньо, томаты, капуста и острый соус.</p><div class="product-actions"><strong>от 369 ₽</strong><button class="button primary" type="button" data-product="hot">Выбрать</button></div></div></article>
+      <article class="product"><div class="product-photo"><img src="assets/green-wide.jpg" alt="Шаурма с халуми и зеленью" loading="lazy"></div><div class="product-body"><h3>С халуми</h3><p>Халуми на гриле, печёный перец, огурец, зелень и йогуртовый соус.</p><div class="product-actions"><strong>от 389 ₽</strong><button class="button primary" type="button" data-product="green">Выбрать</button></div></div></article>
     </div>
     <div class="products products-more">
       <article class="product"><div class="product-photo"><img src="assets/bbq.jpg" alt="Шаурма с курицей и соусом барбекю" loading="lazy"></div><div class="product-body"><h3>Барбекю</h3><p>Курица с гриля, маринованный огурец, хрустящий лук и соус барбекю.</p><div class="product-actions"><strong>от 379 ₽</strong><button class="button primary" type="button" data-product="bbq">Выбрать</button></div></div></article>
@@ -58,7 +58,32 @@
   </div>
 </section>
 </main>
-<footer class="footer"><div class="shell footer-inner"><a class="brand" href="#" aria-label="Жар — наверх"><img src="assets/mark.svg" alt="" width="25" height="28">ЖАР</a><p>Шаурма с гриля</p><a href="#menu">В меню <span class="arrow" aria-hidden="true"></span></a></div></footer>
+<footer class="footer" id="contacts">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#" aria-label="Жар — наверх"><img src="assets/mark.svg" alt="" width="25" height="28">ЖАР</a>
+        <p>Шаурма с гриля</p>
+      </div>
+      <div class="footer-links">
+        <h2>По сайту</h2>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#process">Как готовим</a>
+          <a href="#menu">Меню шаурмы</a>
+        </nav>
+      </div>
+      <div class="footer-location">
+        <h2>Самовывоз и доставка</h2>
+        <p>Точку самовывоза и условия доставки можно уточнить в Telegram.</p>
+        <a class="footer-contact" href="https://t.me/rinatbajtullin87">Написать в Telegram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ЖАР</span>
+      <a href="#">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
 <dialog id="customizer" aria-labelledby="custom-title">
   <form id="product-form" class="panel">
     <button class="close" type="button" data-close aria-label="Закрыть">×</button>
