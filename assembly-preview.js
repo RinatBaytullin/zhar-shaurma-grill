@@ -404,6 +404,8 @@
       if (!frameId && !document.hidden) frameId = requestAnimationFrame(render);
     }
 
+    // Paint before hiding the fallback, even when the tab starts in the background.
+    render(performance.now());
     canvas.parentElement.classList.add('is-ready');
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);

@@ -84,7 +84,11 @@ h2{font-size:clamp(46px,6.2vw,96px);line-height:.94;font-weight:850;letter-spaci
 .product h4{font-size:clamp(25px,2.8vw,42px);line-height:1;letter-spacing:-.04em;font-weight:850;margin:0}
 .menu-category+ .menu-category{margin-top:42px;padding-top:32px;border-top:1px solid #bba899}
 .menu-category>h3{font-size:28px;letter-spacing:-.035em;margin-bottom:18px}
-.hero-details{margin-top:14px;font-size:12px;line-height:1.55;color:var(--muted)}
+.hero-details{display:flex;justify-content:space-between;gap:16px;width:min(370px,100%);margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.45;color:var(--muted);text-align:left}
+.hero-info{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.hero-info svg{flex:none;width:18px;height:18px;color:var(--accent);margin-top:1px}
+.hero-info strong{display:block;color:var(--cream);font-size:12px;font-weight:650;white-space:nowrap}
+.hero-info span{display:block;margin-top:3px;font-size:10px}
 .mobile-cart-bar{display:none}
 .remove-item{min-height:44px;background:transparent;color:var(--muted);border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
 .repeat-order{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}

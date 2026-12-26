@@ -108,7 +108,7 @@ function renderCart() {
   byId('cart-total').textContent = money(total());
   byId('copy-status').textContent = '';
   byId('copy-fallback').hidden = true;
-  if (!cart.length) items.append(element('p', 'Корзина пока пуста. Загляните в меню и соберите свою шаурму.', 'empty'));
+  if (!cart.length) items.append(element('p', 'Корзина пока пуста. Чтобы отправить заказ, добавьте хотя бы одно блюдо из меню.', 'empty'));
 
   cart.forEach((item, index) => {
     const row = element('div', '', 'cart-item');
@@ -292,8 +292,7 @@ checkout.addEventListener('submit', event => {
     byId('copy-order').focus();
     return;
   }
-  const chat = new URL(telegramOrders);
-  chat.searchParams.set('text', order);
+  const chat = telegramOrders + '?text=' + encodeURIComponent(order);
   lastOrder = readCart(JSON.stringify(cart));
   try {
     localStorage.setItem(lastOrderKey, JSON.stringify(lastOrder));
@@ -301,7 +300,7 @@ checkout.addEventListener('submit', event => {
     // History stays available for this session when storage is unavailable.
   }
   updateRepeatOrder();
-  window.location.assign(chat.href);
+  window.location.assign(chat);
 });
 
 byId('copy-order').addEventListener('click', async () => {

@@ -96,8 +96,9 @@
   }
   [data-assembly-preview] .hero-details {
     grid-row: 4;
+    width: calc(100% - 36px);
     margin: 0;
-    text-align: center;
+    text-align: left;
   }
   [data-assembly-preview] .hero-bottom {
     position: static;
