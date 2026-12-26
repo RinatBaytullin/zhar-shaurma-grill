@@ -8,9 +8,9 @@
 <title>ЖАР — шаурма с гриля</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=footer-addresses">
+<link rel="stylesheet" href="style.css?v=mobile-menu">
 <link rel="stylesheet" href="assembly-preview.css?v=hero-v1">
-<script src="app.js?v=hero-v1" defer></script>
+<script src="app.js?v=mobile-menu" defer></script>
 <script src="assembly-preview.js?v=hero-v1" defer></script>
 </head>
 <body>
@@ -18,7 +18,18 @@
   <div class="shell header-inner">
     <a class="brand" href="#" aria-label="Жар — на главную"><img src="assets/mark.svg" alt="" width="25" height="28">ЖАР</a>
     <nav aria-label="Навигация"><a href="#process">Как готовим</a><a href="#menu">Меню</a></nav>
-    <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+    <div class="header-actions">
+      <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+      <details class="mobile-menu" id="mobile-menu">
+        <summary aria-label="Меню сайта">
+          <span class="mobile-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </summary>
+        <nav class="mobile-links" aria-label="Мобильная навигация">
+          <a href="#process">Как готовим</a>
+          <a href="#menu">Меню</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 <main>
