@@ -1,0 +1,46 @@
+.preview-visual {
+  inset: -2% -2% 5% 37%;
+  mask-image: radial-gradient(ellipse 66% 63% at 50% 54%, #000 55%, #000d 75%, transparent 100%),
+    linear-gradient(to right, transparent, #000 13%);
+  mask-composite: intersect;
+}
+
+.preview-visual > img {
+  width: min(100%, calc(100svh - var(--header)));
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: left;
+}
+
+.preview-visual > canvas {
+  visibility: hidden;
+}
+
+.preview-visual.is-ready > img {
+  visibility: hidden;
+}
+
+.preview-visual.is-ready > canvas {
+  visibility: visible;
+}
+
+.preview-controls {
+  display: grid;
+  gap: 5px;
+}
+
+.preview-controls a {
+  width: max-content;
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .preview-visual {
+    inset: clamp(178px, 30svh, 268px) -11% 106px;
+    mask-image: radial-gradient(ellipse 67% 67% at 50% 52%, #000 55%, #000d 77%, transparent 100%);
+  }
+}

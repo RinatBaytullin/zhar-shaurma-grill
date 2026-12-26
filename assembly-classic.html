@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14110f">
+<meta name="description" content="Шаурма с румяным лавашом, мясом с гриля и яркими соусами. Выберите свою в «Жаре».">
+<title>ЖАР — шаурма с гриля</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css?v=footer-addresses">
+<script src="app.js?v=checkout" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="shell header-inner">
+    <a class="brand" href="#" aria-label="Жар — на главную"><img src="assets/mark.svg" alt="" width="25" height="28">ЖАР</a>
+    <nav aria-label="Навигация"><a href="#process">Как готовим</a><a href="#menu">Меню</a></nav>
+    <button class="cart-button" id="open-cart" type="button">Корзина <span id="cart-count">0</span></button>
+  </div>
+</header>
+<main>
+<section class="process" id="process" aria-labelledby="hero-title">
+  <div class="hero process-sticky">
+    <div class="hero-visual process-frame">
+      <img src="assets/assembly/004.webp" alt="Сборка шаурмы по шагам" fetchpriority="high">
+      <canvas id="assembly-canvas" width="854" height="480" aria-hidden="true"></canvas>
+    </div>
+    <div class="shell hero-content">
+      <div class="hero-copy" id="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> <span id="stage-label">ШАУРМА С ГРИЛЯ</span></p>
+        <h1 id="hero-title"><span id="stage-title">Шаурма.</span><br><em id="stage-accent">С пылу с жару.</em></h1>
+        <p class="hero-description" id="stage-description">Начинаем с тонкого лаваша, который подрумянится на гриле.</p>
+      </div>
+      <a class="button primary hero-cta" href="#menu">Выбрать шаурму</a>
+    </div>
+    <div class="shell hero-bottom">
+      <span class="scroll-hint"><span aria-hidden="true">↓</span> Листайте, чтобы собрать шаурму</span>
+      <div class="process-caption">
+        <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+        <ol class="steps" aria-label="Этапы приготовления"><li class="active" aria-current="step">Лаваш</li><li>Начинка</li><li>Соус</li><li>Гриль</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="shell">
+    <div class="menu-heading"><div><p class="eyebrow"><span class="dot"></span> МЕНЮ</p><h2 id="menu-title">Выберите свою.</h2></div><p>Любую шаурму можно взять побольше и дополнить любимой начинкой.</p></div>
+    <div class="products">
+      <article class="product"><div class="product-photo"><img src="assets/classic-wide.jpg" alt="Классическая шаурма" loading="lazy"></div><div class="product-body"><h3>Классика</h3><p>Курица с гриля, томаты, огурец, капуста и чесночный соус.</p><div class="product-actions"><strong>от 329 ₽</strong><button class="button primary" type="button" data-product="classic">Выбрать</button></div></div></article>
+      <article class="product"><div class="product-photo"><img src="assets/hot-wide.jpg" alt="Острая шаурма с перцем" loading="lazy"></div><div class="product-body"><h3>Острая</h3><p>Курица с гриля, халапеньо, томаты, капуста и острый соус.</p><div class="product-actions"><strong>от 369 ₽</strong><button class="button primary" type="button" data-product="hot">Выбрать</button></div></div></article>
+      <article class="product"><div class="product-photo"><img src="assets/green-wide.jpg" alt="Шаурма с халуми и зеленью" loading="lazy"></div><div class="product-body"><h3>С халуми</h3><p>Халуми на гриле, печёный перец, огурец, зелень и йогуртовый соус.</p><div class="product-actions"><strong>от 389 ₽</strong><button class="button primary" type="button" data-product="green">Выбрать</button></div></div></article>
+    </div>
+    <div class="products products-more">
+      <article class="product"><div class="product-photo"><img src="assets/bbq.jpg" alt="Шаурма с курицей и соусом барбекю" loading="lazy"></div><div class="product-body"><h3>Барбекю</h3><p>Курица с гриля, маринованный огурец, хрустящий лук и соус барбекю.</p><div class="product-actions"><strong>от 379 ₽</strong><button class="button primary" type="button" data-product="bbq">Выбрать</button></div></div></article>
+      <article class="product"><div class="product-photo"><img src="assets/mushroom.jpg" alt="Шаурма с курицей и обжаренными шампиньонами" loading="lazy"></div><div class="product-body"><h3>С грибами</h3><p>Курица с гриля, обжаренные шампиньоны, свежая капуста и сливочно-чесночный соус.</p><div class="product-actions"><strong>от 399 ₽</strong><button class="button primary" type="button" data-product="mushroom">Выбрать</button></div></div></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer" id="contacts">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#" aria-label="Жар — наверх"><img src="assets/mark.svg" alt="" width="25" height="28">ЖАР</a>
+        <p>Шаурма с гриля</p>
+      </div>
+      <div class="footer-links">
+        <h2>По сайту</h2>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#process">Как готовим</a>
+          <a href="#menu">Меню шаурмы</a>
+        </nav>
+      </div>
+      <div class="footer-location">
+        <h2>Самовывоз и доставка</h2>
+        <p class="footer-address-note">Демо-адреса самовывоза</p>
+        <ul class="footer-addresses">
+          <li>Искроград, ул. Жаровая, 12</li>
+          <li>Искроград, пер. Угольный, 7</li>
+        </ul>
+        <p>Фактический адрес и условия доставки уточняйте в Telegram.</p>
+        <a class="footer-contact" href="https://t.me/rinatbajtullin87">Написать в Telegram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ЖАР</span>
+      <a href="#">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+<dialog id="customizer" aria-labelledby="custom-title">
+  <form id="product-form" class="panel">
+    <button class="close" type="button" data-close aria-label="Закрыть">×</button>
+    <p class="eyebrow"><span class="dot"></span> СОБЕРИТЕ СВОЮ</p><h2 id="custom-title"></h2>
+    <fieldset><legend>Размер</legend><div class="choice-grid"><label><input type="radio" name="size" value="regular" checked><span>Стандарт</span><strong id="regular-price"></strong></label><label><input type="radio" name="size" value="large"><span>Большая</span><strong id="large-price"></strong></label></div></fieldset>
+    <fieldset><legend>Добавки</legend><div id="extras"></div></fieldset>
+    <button class="button primary full" type="submit">В корзину <span id="custom-total"></span></button>
+  </form>
+</dialog>
+<dialog id="cart" class="drawer" aria-labelledby="cart-title">
+  <div class="panel">
+    <button class="close" type="button" data-close aria-label="Закрыть">×</button>
+    <h2 id="cart-title">Корзина</h2>
+    <div id="cart-items"></div>
+    <form class="cart-footer" id="cart-footer" hidden>
+      <div class="total"><span>Итого за блюда</span><strong id="cart-total"></strong></div>
+      <label class="order-field" for="customer-name">Ваше имя
+        <input id="customer-name" name="customer" autocomplete="name" maxlength="80" required>
+      </label>
+      <fieldset class="receipt-method">
+        <legend>Как получите заказ?</legend>
+        <div class="choice-grid">
+          <label><input type="radio" name="receipt" value="pickup" checked> Самовывоз</label>
+          <label><input type="radio" name="receipt" value="delivery"> Доставка</label>
+        </div>
+      </fieldset>
+      <label class="order-field" id="delivery-field" for="delivery-address" hidden>Адрес доставки
+        <input id="delivery-address" name="address" autocomplete="street-address" maxlength="200" disabled>
+      </label>
+      <p class="checkout-note" id="delivery-note" hidden>Стоимость доставки уточнит сотрудник в Telegram.</p>
+      <button class="button primary full" type="submit">Заказать в Telegram <span class="arrow" aria-hidden="true"></span></button>
+      <p class="checkout-note">В Telegram проверьте сообщение и нажмите «Отправить».</p>
+      <button class="copy-button" id="copy-order" type="button">Скопировать заказ</button>
+      <div id="copy-fallback" hidden><label for="order-text">Состав заказа</label><textarea id="order-text" readonly rows="6"></textarea></div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </form>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>

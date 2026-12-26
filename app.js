@@ -230,6 +230,7 @@ byId('copy-order').addEventListener('click', async () => {
 
 renderCart();
 
+if (!document.documentElement.hasAttribute('data-assembly-preview')) {
 const process = byId('process');
 const sticky = process.querySelector('.process-sticky');
 const canvas = byId('assembly-canvas');
@@ -341,3 +342,4 @@ window.addEventListener('scroll', scheduleFrame, {passive: true});
 window.addEventListener('resize', scheduleFrame);
 motion.addEventListener('change', scheduleFrame);
 scheduleFrame();
+}
