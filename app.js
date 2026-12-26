@@ -1,20 +1,8 @@
-const products = {
-  classic: {name: 'Классика', regular: 329, large: 429},
-  hot: {name: 'Острая', regular: 369, large: 469},
-  green: {name: 'С халуми', regular: 389, large: 499},
-  bbq: {name: 'Барбекю', regular: 379, large: 479},
-  mushroom: {name: 'С грибами', regular: 399, large: 509}
-};
-const extras = {
-  cheese: {name: 'Сыр', price: 49},
-  jalapeno: {name: 'Халапеньо', price: 39},
-  sauce: {name: 'Дополнительный соус', price: 35}
-};
-const sizes = {regular: 'Стандарт', large: 'Большая'};
 const money = amount => amount.toLocaleString('ru-RU') + ' ₽';
 const byId = id => document.getElementById(id);
 const has = (map, key) => Object.hasOwn(map, key);
 const storageKey = 'zhar-cart-v1';
+const lastOrderKey = 'zhar-last-order-v1';
 const customizer = byId('customizer');
 const cartDialog = byId('cart');
 const form = byId('product-form');
@@ -25,25 +13,58 @@ const telegramOrders = 'https://t.me/rinatbajtullin87';
 let currentProduct;
 let toastTimer;
 let cart = [];
+let lastOrder = [];
+
+function readCart(value) {
+  try {
+    const saved = JSON.parse(value);
+    if (!Array.isArray(saved) || !saved.every(item => {
+      if (!item || !has(products, item.product) || !has(sizes, item.size)) return false;
+      const product = products[item.product];
+      return Number.isFinite(product[item.size]) && Array.isArray(item.extras)
+        && item.extras.every(key => has(extras, key))
+        && (product.category === 'shawarma' || item.extras.length === 0)
+        && Number.isSafeInteger(item.quantity) && item.quantity > 0 && item.quantity <= 99;
+    })) return [];
+    return saved.map(item => ({
+      product: item.product, size: item.size,
+      extras: [...new Set(item.extras)].sort(), quantity: item.quantity
+    }));
+  } catch {
+    return [];
+  }
+}
 
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(saved)) {
-    cart = saved.filter(item => item && has(products, item.product) && has(sizes, item.size)
-      && Array.isArray(item.extras) && item.extras.every(key => has(extras, key))
-      && Number.isSafeInteger(item.quantity) && item.quantity > 0 && item.quantity <= 99)
-      .map(item => ({...item, extras: [...new Set(item.extras)].sort()}));
-  }
+  cart = readCart(localStorage.getItem(storageKey));
+  lastOrder = readCart(localStorage.getItem(lastOrderKey));
 } catch {
-  // The cart remains usable in this session if storage is unavailable.
+  // The current cart remains available if reading order history fails.
 }
+
+const repeatButton = byId('repeat-order');
+function updateRepeatOrder() {
+  repeatButton.disabled = !lastOrder.length;
+  byId('repeat-note').textContent = lastOrder.length
+    ? 'Восстановит состав последнего заказа, подготовленного для Telegram. Цены — текущие.'
+    : 'Первый заказ сохранится здесь после нажатия «Заказать в Telegram».';
+}
+
+repeatButton.addEventListener('click', () => {
+  if (!lastOrder.length) return;
+  if (cart.length && !window.confirm('Заменить текущую корзину прошлым заказом?')) return;
+  cart = readCart(JSON.stringify(lastOrder));
+  saveCart();
+  byId('copy-status').textContent = 'Прошлый заказ восстановлен. Проверьте сумму и данные получения.';
+});
 
 function unitPrice(item) {
   return products[item.product][item.size] + item.extras.reduce((sum, key) => sum + extras[key].price, 0);
 }
 
 function description(item) {
-  return [sizes[item.size], ...item.extras.map(key => extras[key].name)].join(' · ');
+  return [products[item.product].category === 'shawarma' ? sizes[item.size] : '',
+    ...item.extras.map(key => extras[key].name)].filter(Boolean).join(' · ');
 }
 
 function total() {
@@ -52,7 +73,7 @@ function total() {
 
 function selection() {
   const data = new FormData(form);
-  return {product: currentProduct, size: data.get('size'), extras: data.getAll('extra').sort()};
+  return {product: currentProduct, size: data.get('size') || 'regular', extras: data.getAll('extra').sort()};
 }
 
 function updatePrice() {
@@ -79,7 +100,10 @@ function renderCart() {
   const items = byId('cart-items');
   const previous = document.activeElement?.dataset;
   items.replaceChildren();
-  byId('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  byId('cart-count').textContent = count;
+  byId('mobile-cart-count').textContent = count;
+  byId('mobile-cart-total').textContent = money(total());
   byId('cart-footer').hidden = !cart.length;
   byId('cart-total').textContent = money(total());
   byId('copy-status').textContent = '';
@@ -102,6 +126,12 @@ function renderCart() {
       if (delta > 0) quantity.append(element('span', String(item.quantity)));
       quantity.append(button);
     }
+    const remove = element('button', 'Удалить', 'remove-item');
+    remove.type = 'button';
+    remove.dataset.index = index;
+    remove.dataset.remove = 'true';
+    remove.setAttribute('aria-label', 'Удалить: ' + name);
+    info.append(remove);
     row.append(info, quantity);
     items.append(row);
   });
@@ -115,25 +145,66 @@ function renderCart() {
 }
 
 for (const [key, extra] of Object.entries(extras)) {
+  if (extra.legacy) continue;
   const label = element('label', '', 'extra');
   const input = document.createElement('input');
   input.type = 'checkbox';
   input.name = 'extra';
   input.value = key;
-  label.append(input, element('span', extra.name), element('strong', '+' + money(extra.price)));
+  label.append(input, element('span', extra.name), element('strong', extra.price ? '+' + money(extra.price) : 'Бесплатно'));
   byId('extras').append(label);
 }
 
-document.querySelectorAll('[data-product]').forEach(button => button.addEventListener('click', () => {
+const menuContainer = byId('menu-products');
+for (const category of categories) {
+  const section = element('section', '', 'menu-category');
+  const heading = element('h3', category.name);
+  heading.id = 'category-' + category.id;
+  section.setAttribute('aria-labelledby', heading.id);
+  const grid = element('div', '', 'products');
+  for (const [key, product] of Object.entries(products)) {
+    if (product.category !== category.id) continue;
+    const card = element('article', '', 'product');
+    if (product.image) {
+      const photo = element('div', '', 'product-photo');
+      const image = document.createElement('img');
+      image.src = product.image;
+      image.alt = product.name;
+      image.loading = 'lazy';
+      photo.append(image);
+      card.append(photo);
+    }
+    const body = element('div', '', 'product-body');
+    const actions = element('div', '', 'product-actions');
+    const button = element('button', 'Выбрать', 'button primary');
+    button.type = 'button';
+    button.dataset.product = key;
+    actions.append(element('strong', (product.large ? 'от ' : '') + money(product.regular)), button);
+    body.append(element('h4', product.name), element('p', product.composition), actions);
+    card.append(body);
+    grid.append(card);
+  }
+  section.append(heading, grid);
+  menuContainer.append(section);
+}
+
+menuContainer.addEventListener('click', event => {
+  const button = event.target.closest('button[data-product]');
+  if (!button) return;
   currentProduct = button.dataset.product;
   form.reset();
   const product = products[currentProduct];
+  const isShawarma = product.category === 'shawarma';
   byId('custom-title').textContent = product.name;
+  byId('size-options').hidden = !isShawarma;
+  byId('size-options').disabled = !isShawarma;
+  byId('extra-options').hidden = !isShawarma;
+  byId('extra-options').disabled = !isShawarma;
   byId('regular-price').textContent = money(product.regular);
-  byId('large-price').textContent = money(product.large);
+  byId('large-price').textContent = product.large ? money(product.large) : '';
   updatePrice();
   customizer.showModal();
-}));
+});
 
 form.addEventListener('change', updatePrice);
 form.addEventListener('submit', event => {
@@ -150,7 +221,9 @@ form.addEventListener('submit', event => {
   toastTimer = setTimeout(() => { byId('toast').textContent = ''; }, 2300);
 });
 
-byId('open-cart').addEventListener('click', () => cartDialog.showModal());
+for (const button of [byId('open-cart'), byId('mobile-open-cart')]) {
+  button.addEventListener('click', () => cartDialog.showModal());
+}
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   let outside = false;
@@ -165,6 +238,11 @@ byId('cart-items').addEventListener('click', event => {
   const button = event.target.closest('button[data-index]');
   if (!button) return;
   const index = Number(button.dataset.index);
+  if (button.dataset.remove) {
+    cart.splice(index, 1);
+    saveCart();
+    return;
+  }
   cart[index].quantity += Number(button.dataset.delta);
   if (!cart[index].quantity) cart.splice(index, 1);
   saveCart();
@@ -172,12 +250,17 @@ byId('cart-items').addEventListener('click', event => {
 
 function orderText() {
   const delivery = checkout.elements.receipt.value === 'delivery';
-  const lines = cart.map(item => products[item.product].name + ' (' + description(item) + ') × '
-    + item.quantity + ' — ' + money(unitPrice(item) * item.quantity));
+  const lines = cart.map(item => {
+    const details = description(item);
+    return products[item.product].name + (details ? ' (' + details + ')' : '') + ' × '
+      + item.quantity + ' — ' + money(unitPrice(item) * item.quantity);
+  });
   const details = [];
   if (customerName.value.trim()) details.push('Имя: ' + customerName.value.trim());
   details.push('Получение: ' + (delivery ? 'Доставка' : 'Самовывоз'));
   if (delivery && deliveryAddress.value.trim()) details.push('Адрес: ' + deliveryAddress.value.trim());
+  const comment = byId('order-comment').value.trim();
+  if (comment) details.push('Комментарий: ' + comment);
   return ['ЖАР — заказ', ...lines, 'Итого за блюда: ' + money(total()), '', ...details].join('\n');
 }
 
@@ -211,6 +294,13 @@ checkout.addEventListener('submit', event => {
   }
   const chat = new URL(telegramOrders);
   chat.searchParams.set('text', order);
+  lastOrder = readCart(JSON.stringify(cart));
+  try {
+    localStorage.setItem(lastOrderKey, JSON.stringify(lastOrder));
+  } catch {
+    // History stays available for this session when storage is unavailable.
+  }
+  updateRepeatOrder();
   window.location.assign(chat.href);
 });
 
@@ -229,6 +319,7 @@ byId('copy-order').addEventListener('click', async () => {
 });
 
 renderCart();
+updateRepeatOrder();
 
 const mobileMenu = byId('mobile-menu');
 if (mobileMenu) {

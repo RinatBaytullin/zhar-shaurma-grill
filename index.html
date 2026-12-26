@@ -8,9 +8,10 @@
 <title>ЖАР — шаурма с гриля</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=mobile-menu">
+<link rel="stylesheet" href="style.css?v=repeat-order">
 <link rel="stylesheet" href="assembly-preview.css?v=hero-v1">
-<script src="app.js?v=mobile-menu" defer></script>
+<script src="menu.js" defer></script>
+<script src="app.js?v=repeat-order" defer></script>
 <script src="assembly-preview.js?v=hero-v1" defer></script>
 </head>
 <body>
@@ -46,7 +47,8 @@
         <h1 id="hero-title"><span id="stage-title">Шаурма.</span><br><em id="stage-accent">С пылу с жару.</em></h1>
         <p class="hero-description" id="stage-description">Начинаем с тонкого лаваша, который подрумянится на гриле.</p>
       </div>
-      <a class="button primary hero-cta" href="#menu">Выбрать шаурму</a>
+      <a class="button primary hero-cta" href="#menu">Собрать заказ</a>
+      <p class="hero-details">ЖАР · Искроград<br>Ежедневно 10:00–23:00<br>ул. Жаровая, 12 · демо-адрес</p>
     </div>
     <div class="shell hero-bottom">
       <span class="scroll-hint"><span aria-hidden="true">↓</span> Листайте, чтобы собрать шаурму</span>
@@ -60,15 +62,7 @@
 <section class="menu" id="menu" aria-labelledby="menu-title">
   <div class="shell">
     <div class="menu-heading"><div><p class="eyebrow"><span class="dot"></span> МЕНЮ</p><h2 id="menu-title">Выберите свою.</h2></div><p>Любую шаурму можно взять побольше и дополнить любимой начинкой.</p></div>
-    <div class="products">
-      <article class="product"><div class="product-photo"><img src="assets/classic-wide.jpg" alt="Классическая шаурма" loading="lazy"></div><div class="product-body"><h3>Классика</h3><p>Курица с гриля, томаты, огурец, капуста и чесночный соус.</p><div class="product-actions"><strong>от 329 ₽</strong><button class="button primary" type="button" data-product="classic">Выбрать</button></div></div></article>
-      <article class="product"><div class="product-photo"><img src="assets/hot-wide.jpg" alt="Острая шаурма с перцем" loading="lazy"></div><div class="product-body"><h3>Острая</h3><p>Курица с гриля, халапеньо, томаты, капуста и острый соус.</p><div class="product-actions"><strong>от 369 ₽</strong><button class="button primary" type="button" data-product="hot">Выбрать</button></div></div></article>
-      <article class="product"><div class="product-photo"><img src="assets/green-wide.jpg" alt="Шаурма с халуми и зеленью" loading="lazy"></div><div class="product-body"><h3>С халуми</h3><p>Халуми на гриле, печёный перец, огурец, зелень и йогуртовый соус.</p><div class="product-actions"><strong>от 389 ₽</strong><button class="button primary" type="button" data-product="green">Выбрать</button></div></div></article>
-    </div>
-    <div class="products products-more">
-      <article class="product"><div class="product-photo"><img src="assets/bbq.jpg" alt="Шаурма с курицей и соусом барбекю" loading="lazy"></div><div class="product-body"><h3>Барбекю</h3><p>Курица с гриля, маринованный огурец, хрустящий лук и соус барбекю.</p><div class="product-actions"><strong>от 379 ₽</strong><button class="button primary" type="button" data-product="bbq">Выбрать</button></div></div></article>
-      <article class="product"><div class="product-photo"><img src="assets/mushroom.jpg" alt="Шаурма с курицей и обжаренными шампиньонами" loading="lazy"></div><div class="product-body"><h3>С грибами</h3><p>Курица с гриля, обжаренные шампиньоны, свежая капуста и сливочно-чесночный соус.</p><div class="product-actions"><strong>от 399 ₽</strong><button class="button primary" type="button" data-product="mushroom">Выбрать</button></div></div></article>
-    </div>
+    <div id="menu-products"></div>
   </div>
 </section>
 </main>
@@ -93,12 +87,15 @@
           <li>Искроград, ул. Жаровая, 12</li>
           <li>Искроград, пер. Угольный, 7</li>
         </ul>
+        <a class="footer-contact" href="https://www.google.com/maps/search/?api=1&amp;query=Искроград%2C%20ул.%20Жаровая%2C%2012" target="_blank" rel="noopener noreferrer">Найти демо-адрес на карте</a>
+        <p class="footer-address-note">Искроград и адреса вымышлены. Реальной точки на карте пока нет.</p>
+        <p>Ежедневно 10:00–23:00</p>
         <p>Фактический адрес и условия доставки уточняйте в Telegram.</p>
         <a class="footer-contact" href="https://t.me/rinatbajtullin87">Написать в Telegram</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© ЖАР</span>
+      <span>© ЖАР · Учебный проект</span>
       <a href="#">Наверх ↑</a>
     </div>
   </div>
@@ -107,8 +104,8 @@
   <form id="product-form" class="panel">
     <button class="close" type="button" data-close aria-label="Закрыть">×</button>
     <p class="eyebrow"><span class="dot"></span> СОБЕРИТЕ СВОЮ</p><h2 id="custom-title"></h2>
-    <fieldset><legend>Размер</legend><div class="choice-grid"><label><input type="radio" name="size" value="regular" checked><span>Стандарт</span><strong id="regular-price"></strong></label><label><input type="radio" name="size" value="large"><span>Большая</span><strong id="large-price"></strong></label></div></fieldset>
-    <fieldset><legend>Добавки</legend><div id="extras"></div></fieldset>
+    <fieldset id="size-options"><legend>Размер</legend><div class="choice-grid"><label><input type="radio" name="size" value="regular" checked><span>Стандарт</span><strong id="regular-price"></strong></label><label><input type="radio" name="size" value="large"><span>Большая</span><strong id="large-price"></strong></label></div></fieldset>
+    <fieldset id="extra-options"><legend>Добавки</legend><div id="extras"></div></fieldset>
     <button class="button primary full" type="submit">В корзину <span id="custom-total"></span></button>
   </form>
 </dialog>
@@ -116,6 +113,10 @@
   <div class="panel">
     <button class="close" type="button" data-close aria-label="Закрыть">×</button>
     <h2 id="cart-title">Корзина</h2>
+    <div class="repeat-order">
+      <button class="button repeat-button" id="repeat-order" type="button" disabled>Повторить прошлый заказ</button>
+      <p class="checkout-note" id="repeat-note"></p>
+    </div>
     <div id="cart-items"></div>
     <form class="cart-footer" id="cart-footer" hidden>
       <div class="total"><span>Итого за блюда</span><strong id="cart-total"></strong></div>
@@ -133,6 +134,7 @@
         <input id="delivery-address" name="address" autocomplete="street-address" maxlength="200" disabled>
       </label>
       <p class="checkout-note" id="delivery-note" hidden>Стоимость доставки уточнит сотрудник в Telegram.</p>
+      <label class="order-field" for="order-comment">Комментарий<textarea id="order-comment" name="comment" rows="2" maxlength="400" placeholder="Например, время самовывоза"></textarea></label>
       <button class="button primary full" type="submit">Заказать в Telegram <span class="arrow" aria-hidden="true"></span></button>
       <p class="checkout-note">В Telegram проверьте сообщение и нажмите «Отправить».</p>
       <button class="copy-button" id="copy-order" type="button">Скопировать заказ</button>
@@ -141,6 +143,7 @@
     </form>
   </div>
 </dialog>
+<div class="mobile-cart-bar"><div><span>В заказе <b id="mobile-cart-count">0</b> шт.</span><strong id="mobile-cart-total">0 ₽</strong></div><button class="button primary" id="mobile-open-cart" type="button">Корзина</button></div>
 <div id="toast" class="toast" role="status"></div>
 </body>
 </html>
