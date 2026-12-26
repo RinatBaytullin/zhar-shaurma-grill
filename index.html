@@ -8,8 +8,8 @@
 <title>ЖАР — шаурма с гриля</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
-<script src="app.js?v=fold" defer></script>
+<link rel="stylesheet" href="style.css?v=checkout">
+<script src="app.js?v=checkout" defer></script>
 </head>
 <body>
 <header class="header">
@@ -51,6 +51,10 @@
       <article class="product"><img src="assets/hot.webp" alt="Острая шаурма с перцем" loading="lazy"><div class="product-body"><h3>Острая</h3><p>Курица с гриля, халапеньо, томаты, капуста и острый соус.</p><div class="product-actions"><strong>от 369 ₽</strong><button class="button outline" type="button" data-product="hot">Собрать <span aria-hidden="true">+</span></button></div></div></article>
       <article class="product"><img src="assets/green.webp" alt="Шаурма с халуми и зеленью" loading="lazy"><div class="product-body"><h3>С халуми</h3><p>Халуми на гриле, печёный перец, огурец, зелень и йогуртовый соус.</p><div class="product-actions"><strong>от 389 ₽</strong><button class="button outline" type="button" data-product="green">Собрать <span aria-hidden="true">+</span></button></div></div></article>
     </div>
+    <div class="products products-more">
+      <article class="product"><div class="product-body"><h3>Барбекю</h3><p>Курица с гриля, маринованный огурец, хрустящий лук и соус барбекю.</p><div class="product-actions"><strong>от 379 ₽</strong><button class="button outline" type="button" data-product="bbq">Собрать <span aria-hidden="true">+</span></button></div></div></article>
+      <article class="product"><div class="product-body"><h3>С грибами</h3><p>Курица с гриля, обжаренные шампиньоны, свежая капуста и сливочно-чесночный соус.</p><div class="product-actions"><strong>от 399 ₽</strong><button class="button outline" type="button" data-product="mushroom">Собрать <span aria-hidden="true">+</span></button></div></div></article>
+    </div>
   </div>
 </section>
 </main>
@@ -65,7 +69,33 @@
   </form>
 </dialog>
 <dialog id="cart" class="drawer" aria-labelledby="cart-title">
-  <div class="panel"><button class="close" type="button" data-close aria-label="Закрыть">×</button><h2 id="cart-title">Корзина</h2><div id="cart-items"></div><div class="cart-footer" id="cart-footer" hidden><div class="total"><span>Итого</span><strong id="cart-total"></strong></div><button class="button primary full" id="copy-order" type="button">Скопировать заказ <span class="arrow" aria-hidden="true"></span></button><div id="copy-fallback" hidden><label for="order-text">Состав заказа</label><textarea id="order-text" readonly rows="6"></textarea></div><p class="copy-status" id="copy-status" role="status"></p></div></div>
+  <div class="panel">
+    <button class="close" type="button" data-close aria-label="Закрыть">×</button>
+    <h2 id="cart-title">Корзина</h2>
+    <div id="cart-items"></div>
+    <form class="cart-footer" id="cart-footer" hidden>
+      <div class="total"><span>Итого за блюда</span><strong id="cart-total"></strong></div>
+      <label class="order-field" for="customer-name">Ваше имя
+        <input id="customer-name" name="customer" autocomplete="name" maxlength="80" required>
+      </label>
+      <fieldset class="receipt-method">
+        <legend>Как получите заказ?</legend>
+        <div class="choice-grid">
+          <label><input type="radio" name="receipt" value="pickup" checked> Самовывоз</label>
+          <label><input type="radio" name="receipt" value="delivery"> Доставка</label>
+        </div>
+      </fieldset>
+      <label class="order-field" id="delivery-field" for="delivery-address" hidden>Адрес доставки
+        <input id="delivery-address" name="address" autocomplete="street-address" maxlength="200" disabled>
+      </label>
+      <p class="checkout-note" id="delivery-note" hidden>Стоимость доставки уточнит сотрудник в Telegram.</p>
+      <button class="button primary full" type="submit">Заказать в Telegram <span class="arrow" aria-hidden="true"></span></button>
+      <p class="checkout-note">В Telegram проверьте сообщение и нажмите «Отправить».</p>
+      <button class="copy-button" id="copy-order" type="button">Скопировать заказ</button>
+      <div id="copy-fallback" hidden><label for="order-text">Состав заказа</label><textarea id="order-text" readonly rows="6"></textarea></div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </form>
+  </div>
 </dialog>
 <div id="toast" class="toast" role="status"></div>
 </body>

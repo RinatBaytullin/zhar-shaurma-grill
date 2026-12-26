@@ -1,7 +1,9 @@
 const products = {
   classic: {name: 'Классика', regular: 329, large: 429},
   hot: {name: 'Острая', regular: 369, large: 469},
-  green: {name: 'С халуми', regular: 389, large: 499}
+  green: {name: 'С халуми', regular: 389, large: 499},
+  bbq: {name: 'Барбекю', regular: 379, large: 479},
+  mushroom: {name: 'С грибами', regular: 399, large: 509}
 };
 const extras = {
   cheese: {name: 'Сыр', price: 49},
@@ -16,6 +18,10 @@ const storageKey = 'zhar-cart-v1';
 const customizer = byId('customizer');
 const cartDialog = byId('cart');
 const form = byId('product-form');
+const checkout = byId('cart-footer');
+const customerName = byId('customer-name');
+const deliveryAddress = byId('delivery-address');
+const telegramOrders = 'https://t.me/rinatbajtullin87';
 let currentProduct;
 let toastTimer;
 let cart = [];
@@ -164,10 +170,52 @@ byId('cart-items').addEventListener('click', event => {
   saveCart();
 });
 
-byId('copy-order').addEventListener('click', async () => {
+function orderText() {
+  const delivery = checkout.elements.receipt.value === 'delivery';
   const lines = cart.map(item => products[item.product].name + ' (' + description(item) + ') × '
     + item.quantity + ' — ' + money(unitPrice(item) * item.quantity));
-  const order = ['ЖАР — заказ', ...lines, 'Итого: ' + money(total())].join('\n');
+  const details = [];
+  if (customerName.value.trim()) details.push('Имя: ' + customerName.value.trim());
+  details.push('Получение: ' + (delivery ? 'Доставка' : 'Самовывоз'));
+  if (delivery && deliveryAddress.value.trim()) details.push('Адрес: ' + deliveryAddress.value.trim());
+  return ['ЖАР — заказ', ...lines, 'Итого за блюда: ' + money(total()), '', ...details].join('\n');
+}
+
+function updateReceiptFields() {
+  const delivery = checkout.elements.receipt.value === 'delivery';
+  byId('delivery-field').hidden = !delivery;
+  byId('delivery-note').hidden = !delivery;
+  deliveryAddress.disabled = !delivery;
+  deliveryAddress.required = delivery;
+}
+
+checkout.addEventListener('change', updateReceiptFields);
+for (const field of [customerName, deliveryAddress]) {
+  field.addEventListener('input', () => field.setCustomValidity(''));
+}
+updateReceiptFields();
+
+checkout.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!cart.length) return;
+  customerName.setCustomValidity(customerName.value.trim() ? '' : 'Введите имя.');
+  deliveryAddress.setCustomValidity(deliveryAddress.required && !deliveryAddress.value.trim()
+    ? 'Укажите адрес доставки.' : '');
+  if (!checkout.reportValidity()) return;
+
+  const order = orderText();
+  if (order.length > 4000) {
+    byId('copy-status').textContent = 'Заказ слишком длинный. Скопируйте его и отправьте в Telegram несколькими сообщениями.';
+    byId('copy-order').focus();
+    return;
+  }
+  const chat = new URL(telegramOrders);
+  chat.searchParams.set('text', order);
+  window.location.assign(chat.href);
+});
+
+byId('copy-order').addEventListener('click', async () => {
+  const order = orderText();
   try {
     await navigator.clipboard.writeText(order);
     byId('copy-status').textContent = 'Состав заказа скопирован.';
