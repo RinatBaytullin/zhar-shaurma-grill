@@ -4,7 +4,7 @@
 }
 
 .preview-visual > :is(canvas, img) {
-  mix-blend-mode: lighten;
+  mix-blend-mode: normal;
 }
 
 [data-assembly-preview] .hero,
