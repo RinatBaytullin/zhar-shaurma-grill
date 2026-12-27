@@ -53,15 +53,34 @@
   }
 
   function ingredientLayers(exploded) {
+    const cucumberSlices = [
+      [.339, .372, .123, .027, -.18],
+      [.497, .333, .158, .031, -.13],
+      [.658, .341, .112, .029, -.05],
+      [.539, .369, .091, .028, .12]
+    ];
+    function cucumberPath(ctx, left, top) {
+      ctx.beginPath();
+      cucumberSlices.forEach(([x, y, rx, ry, angle]) => {
+        ctx.moveTo((x + rx * Math.cos(angle)) * size - left, (y + rx * Math.sin(angle)) * size - top);
+        ctx.ellipse(x * size - left, y * size - top, rx * size, ry * size, angle, 0, Math.PI * 2);
+      });
+    }
     const specs = [
-      { bounds: [.18, .505, .80, .652], landing: .652, start: .025, settle: .245 },
-      { bounds: [.15, .409, .742, .530], landing: .620, start: .075, settle: .295 },
-      { bounds: [.23, .334, .684, .424], landing: .597, start: .125, settle: .348 },
-      { bounds: [.101, .223, .822, .370], landing: .565, start: .175, settle: .404 },
-      { bounds: [.178, .086, .713, .218], landing: .554, start: .232, settle: .446 }
+      { bounds: [.17, .45, .83, .65], landing: .652, start: .025, settle: .245,
+        outline: [[.19,.54],[.25,.49],[.43,.46],[.64,.46],[.80,.51],[.82,.57],[.69,.62],[.51,.65],[.28,.63],[.18,.59]] },
+      { bounds: [.22, .36, .80, .48], landing: .620, start: .075, settle: .295,
+        outline: [[.23,.43],[.37,.39],[.40,.36],[.57,.38],[.65,.38],[.79,.41],[.76,.46],[.58,.48],[.40,.48],[.25,.46]] },
+      { bounds: [.20, .28, .81, .435], landing: .597, start: .125, settle: .348,
+        outline: [[.21,.34],[.24,.32],[.36,.30],[.53,.285],[.76,.295],[.80,.315],
+          [.80,.36],[.73,.395],[.57,.41],[.45,.40],[.31,.43],[.23,.425],[.205,.40]] },
+      { bounds: [.15, .19, .84, .36], landing: .565, start: .175, settle: .404,
+        outline: [[.16,.29],[.22,.24],[.24,.20],[.41,.21],[.54,.21],[.72,.22],[.80,.21],[.79,.26],[.83,.30],[.78,.33],[.63,.34],[.48,.33],[.30,.35],[.17,.33]] },
+      { bounds: [.23, .075, .77, .205], landing: .554, start: .232, settle: .446,
+        outline: [[.23,.075],[.77,.075],[.77,.20],[.23,.20]] }
     ];
     const source = exploded.getContext('2d');
-    return specs.map(({ bounds, landing, start, settle }) => {
+    return specs.map(({ bounds, outline, landing, start, settle }) => {
       const [left, top, right, bottom] = bounds.map(value => Math.round(size * value));
       const patch = source.getImageData(left, top, right - left, bottom - top);
       for (let y = 0; y < patch.height; y++) {
@@ -70,12 +89,36 @@
           const value = Math.max(patch.data[index], patch.data[index + 1], patch.data[index + 2]);
           const edge = Math.min(x, y, patch.width - 1 - x, patch.height - 1 - y);
           patch.data[index + 3] = 255 * ease((value - 42) / 61) * clamp(edge / 5);
+          const r = patch.data[index], g = patch.data[index + 1], b = patch.data[index + 2];
+          const sourceY = (top + y) / size;
+          if (start === .125) {
+            patch.data[index + 3] = 255 * ease((value - 22) / 40) * clamp(edge / 3);
+          }
+          // Remove neighbouring tomato fragments above the chicken and below the cucumber.
+          const redTomato = r > 90 && r > g * 1.65 && r > b * 1.8;
+          if ((start === .025 && sourceY < .49 && redTomato)
+              || (start === .125 && redTomato)) patch.data[index + 3] = 0;
         }
       }
       const layer = document.createElement('canvas');
       layer.width = patch.width;
       layer.height = patch.height;
-      layer.getContext('2d').putImageData(patch, 0, 0);
+      const layerContext = layer.getContext('2d');
+      layerContext.putImageData(patch, 0, 0);
+      layerContext.globalCompositeOperation = 'destination-in';
+      layerContext.beginPath();
+      outline.forEach(([x, y], index) => {
+        layerContext[index ? 'lineTo' : 'moveTo'](x * size - left, y * size - top);
+      });
+      layerContext.closePath();
+      if (start === .125) cucumberPath(layerContext, left, top);
+      layerContext.fill();
+      if (start === .175) {
+        layerContext.globalCompositeOperation = 'destination-out';
+        cucumberPath(layerContext, left, top);
+        layerContext.fill();
+      }
+      layerContext.globalCompositeOperation = 'source-over';
       return { image: layer, left, top, landing: landing * size, start, settle };
     });
   }
@@ -84,7 +127,8 @@
     layers.forEach(({ image, left, top, landing, start, settle }, index) => {
       const t = ease((progress - start) / (settle - start));
       const width = image.width * (1 - .09 * t);
-      const height = image.height * (1 - .17 * t);
+      // Keep each ingredient's proportions while it settles onto the lavash.
+      const height = image.height * (1 - .09 * t);
       const x = left + (image.width - width) / 2 + Math.sin(t * Math.PI) * (index % 2 ? 6 : -6);
       const y = top + (landing - top) * t;
       context.drawImage(image, x, y, width, height);
